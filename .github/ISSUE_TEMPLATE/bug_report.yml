@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a wrong test result, broken button/modal, or command error in Mythodes Servitor.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please do **not** include Discord bot tokens, other credentials, or personal data.
+        Rules expectations are checked against `RULES.md` (pinned rulebook baseline). If you believe a rule is wrong,
+        cite the rulebook section/version below.
+  - type: input
+    id: command
+    attributes:
+      label: Command or control used
+      description: Which slash command, guided-setup button, modal, or posted-result button triggered the issue?
+      placeholder: "/tiered skill_rating:50 modifier:10 or RollSetupView -> Your support"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs used
+      description: Skill rating(s), difficulty, modifier, manual roll (if any), Supporting Skill kind and ratings, and which side used them. You can leave out character names or use placeholders like Alice/Bob.
+      placeholder: |
+        Your skill: 50, difficulty: Standard, modifier: +10, manual roll: blank (bot rolled 40)
+        Support: Mend rating 40 (Empathy)
+        Opponent skill: 50, difficulty: Standard, modifier: 0
+    validations:
+      required: true
+  - type: input
+    id: expected-tier
+    attributes:
+      label: Expected Tier / behavior
+      description: What outcome or behavior should have happened according to the rules?
+      placeholder: "Standard Success (support Redeem should not apply because ...)"
+    validations:
+      required: true
+  - type: input
+    id: actual-tier
+    attributes:
+      label: Actual Tier / behavior observed
+      description: What Tier or error did the bot actually show or do?
+      placeholder: "Superb Success, or ephemeral error '...'"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List steps to reproduce reliably, or paste the exact bot output text (omit sensitive names/comments).
+    validations:
+      required: true
+  - type: input
+    id: rulebook-reference
+    attributes:
+      label: Rulebook citation (for rules bugs)
+      description: Optional but strongly recommended for rules correctness issues — section/table and version or commit.
+      placeholder: "Skills.typ (commit 6e8614c...) Supporting Skills -> Mend"
+    validations:
+      required: false
+  - type: input
+    id: bot-version
+    attributes:
+      label: Bot version (from /about)
+      description: Version/commit shown by `/about`, if known.
+      placeholder: "1.1.0"
+    validations:
+      required: false

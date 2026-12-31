@@ -1,0 +1,84 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests, lint, types, and audit (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Verify uv.lock is up to date
+        run: uv lock --check
+
+      - name: Install locked dependencies (including dev group)
+        run: uv sync --frozen --group dev --python ${{ matrix.python-version }}
+
+      - name: Verify constants.py and .env are not tracked in git
+        run: |
+          tracked="$(git ls-files -- constants.py .env)"
+          if [ -n "$tracked" ]; then
+            echo "::error::Credential files are tracked in git: $tracked"
+            exit 1
+          fi
+
+      - name: Run unit, integration, ViewStore lifecycle, and property tests
+        run: uv run --frozen python -m unittest discover -v
+
+      - name: Lint (ruff check)
+        run: uv run --frozen ruff check .
+
+      - name: Formatting check (ruff format)
+        run: uv run --frozen ruff format --check .
+
+      - name: Type check (mypy)
+        run: uv run --frozen mypy .
+
+      - name: Export locked runtime requirements
+        run: uv export --frozen --no-dev --no-hashes --format requirements.txt -o "${{ runner.temp }}/requirements.txt"
+
+      - name: Audit dependencies for known vulnerabilities (pip-audit)
+        run: uv run --frozen pip-audit -r "${{ runner.temp }}/requirements.txt" --progress-spinner off
+
+  secret-scan:
+    name: Secret scanning (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for leaked secrets with gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"

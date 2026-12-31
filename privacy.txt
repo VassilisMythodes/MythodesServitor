@@ -7,33 +7,33 @@ When you interact with the bot, it receives information from Discord, including 
 
 The bot processes information you submit through its commands and forms, including character and opponent names, skill names and ratings, difficulty settings, modifiers, optional manual dice results, and comments describing a test.
 
-The Discord library used by the bot may temporarily cache messages and related information that Discord makes available to it. The bot does not request general message-content access or maintain a persistent archive of server conversations.
+The bot does not request general message-content access and disables Discord message caching in its client configuration. It does not maintain a persistent archive of server conversations. Interactive controls, form drafts, and cooldown timestamps (keyed temporarily by Discord user ID to limit spam) are held temporarily in process memory while the bot is running.
 
 Technical errors may generate diagnostic logs containing error details. The bot does not maintain usage analytics tracking how frequently or how long individual users use it.
 
 How We Use Your Information
-We use your information to process commands, calculate dice rolls and test outcomes, display results, and operate interactive setup forms. Your Discord display name is used as the default participant name unless you provide another name. Your Discord user ID is used to restrict access to your setup controls.
+We use your information to process commands, calculate dice rolls and test outcomes, display results, and operate interactive setup forms. Your Discord display name is used as the default participant name unless you provide another name. Your Discord user ID is used to restrict access to your setup controls and to bound result-button rows on completed rolls (for example, your side is bound to you, and an opponent side can be bound through the opponent_user option or a claim button). If you supply an opponent's Discord user via opponent_user, that user's Discord user ID is used to restrict the opponent's result controls.
 
 We may use diagnostic information and information you provide when contacting us to troubleshoot problems and respond to support requests. We do not use your information for advertising or profiling.
 
 Sharing Your Information
 We do not sell your personal information. Information is exchanged with Discord as necessary to operate the bot. Any hosting provider used to run the bot may process information necessary to provide that hosting.
 
-Guided setup panels are visible only to the user who starts them. Completed rolls are posted to the channel where the command was used and are visible to people who can access that channel. Results may include participant names, skill information, comments, dice results, and test outcomes. Quick commands also post their results directly to the channel.
+Guided setup panels are visible only to the user who starts them. Completed rolls are posted to the channel where the command was used and are visible to people who can access that channel. Results may include participant names, skill information, comments, dice results, and test outcomes. When a user changes a posted result with a button (reroll, flip, or forcing an opponent to reroll), the public message records a Discord mention of the user ID who triggered that change for transparency (mentions are configured not to send ping notifications). Quick commands also post their results directly to the channel.
 
 Discord processes information under its own privacy policy.
 
 We may disclose information when required by applicable law or valid legal process.
 
 Data Retention
-The bot does not save user profiles, command histories, or roll results to a separate database or application data files. Setup information and cached Discord data are held temporarily in memory.
+The bot does not save user profiles, command histories, or roll results to a separate database or application data files. Setup drafts, view controls, and in-memory cooldown timestamps are held temporarily in memory only.
 
-Guided setup panels close when completed or cancelled, or after approximately ten minutes of inactivity. Closing a panel does not guarantee immediate deletion of all associated information from memory or from Discord.
+Guided setup panels and posted-result buttons close when completed, cancelled, or after approximately ten minutes of inactivity, and are not restored after a bot restart. On graceful shutdown the bot attempts to disable buttons on tracked active messages. Open form modals that outlive a closed setup stop responding to actions and are removed from memory shortly after the setup closes. Closing a panel or restarting the bot does not guarantee immediate deletion of all associated information from process memory or from Discord.
 
 Published roll results remain in Discord until deleted. Removing the bot does not automatically remove its previous messages.
 
 Data Security
-The bot uses private setup panels and checks the initiating user's Discord ID before allowing changes through setup controls.
+The bot uses private setup panels and checks the initiating user's Discord ID before allowing changes through setup controls. On posted results, participant button rows are restricted to their bound Discord user (or unclaimed rows until claimed) with server administrator override. Bot access credentials are read only when the bot process starts and are excluded from application error logs.
 No method of transmission or storage is completely secure, and we cannot guarantee absolute security.
 
 Changes to this Policy
@@ -43,4 +43,4 @@ Contact Us
 If you have questions about this Privacy Policy or wish to make a request concerning your information, please contact vassilis at vassilisr1993@gmail.com
 
 Effective Date
-This Privacy Policy is effective as of September 29, 2026.
+This Privacy Policy is effective as of December 30, 2026.

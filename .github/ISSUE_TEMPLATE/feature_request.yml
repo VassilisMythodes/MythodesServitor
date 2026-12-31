@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a new feature or improvement for Mythodes Servitor.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or table workflow need
+      description: What are you trying to do at the table that is currently awkward or unsupported?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe how you imagine the command, modal, button, or output working.
+    validations:
+      required: true
+  - type: dropdown
+    id: rule-change
+    attributes:
+      label: Does this change game rules mechanics or tables?
+      options:
+        - "No (UI, reliability, polish, or command usability only)"
+        - "Yes (changes resolution, tiers, supports, or tie-breaks)"
+    validations:
+      required: true
+  - type: textarea
+    id: rulebook-citation
+    attributes:
+      label: Rulebook citation or rule variant rationale
+      description: If this changes rules mechanics (or models a house rule), cite the rulebook source/commit or explain the variant. House rules should be opt-in rather than replacing pinned rules by default.
+    validations:
+      required: false
+  - type: textarea
+    id: privacy-impact
+    attributes:
+      label: Data / privacy impact (if applicable)
+      description: Would this store user names, skill presets, server settings, or history on disk/database? Note that persisting data requires updating privacy.txt, retention limits, and deletion support first.
+    validations:
+      required: false
